@@ -17,5 +17,13 @@
 - muse-app-start.jpg 與 muse-success-page.jpg 疑似同一張，未使用
 - 改國家三張截圖已重新遮蔽，原尺寸版在 `masked/`
 
-## 部署
-尚未發布。照底版交接的 Cloudflare Pages SOP，用新的專案，不覆蓋 guide.inheritclub.com；等安宏授權與子網域決定。`dist` 內加了 `noindex`，正式公開時再決定是否拿掉。
+## 部署（2026-11-26，安宏授權）
+- 平台：Cloudflare Pages，帳戶 Anton Account，專案 `inheritclub-muse`（新專案，沒有動 `inheritclub-guide`）
+- 正式網址：https://muse.inheritclub.com/ （對外只用這個）
+- 平台預設網址：https://inheritclub-muse.pages.dev/ （僅排錯用）
+- DNS：`inheritclub.com` 新增 CNAME `muse` → `inheritclub-muse.pages.dev`（Proxied），沒有改其他紀錄
+- 部署方式：直接上傳 `dist/` 的內容（Pages Direct Upload API）。新版 wrangler 4 會把 `pages` 指令轉成 Workers，不要用；之後更新同一專案即可，不用重建專案或重設 DNS
+- 頁面保留 `noindex`（贊助者專屬）
+
+### 之後更新
+重新上傳 `dist/` 到 `inheritclub-muse` 專案，自訂網域沿用。
