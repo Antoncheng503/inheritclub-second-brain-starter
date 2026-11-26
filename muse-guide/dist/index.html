@@ -228,6 +228,15 @@ details .shot{max-width:320px}
 .faq details summary{font-size:17px}
 .faq details p{color:var(--muted)}
 
+/* 支持安宏 */
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:880px}
+.support-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;display:grid;gap:10px;align-content:start;justify-items:start}
+.support-card h3{font-size:21px}
+.support-card p{color:var(--muted);font-size:15px}
+.support-card .support-tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--primary);font-weight:700}
+.support-card .btn{margin-top:6px}
+@media (max-width:720px){.support-grid{grid-template-columns:1fr}}
+
 /* 收尾 CTA */
 .cta{background:var(--ink);color:var(--on-ink)}
 .cta .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
@@ -275,6 +284,7 @@ footer a{color:var(--on-ink)}
       <a href="#phase-wrap">收尾</a>
       <a href="#phase-app">App（選做）</a>
       <a href="#faq">FAQ</a>
+      <a href="#support">支持安宏</a>
     </nav>
     <p class="tally" aria-live="polite">完成 <strong id="done-count">0</strong> / <span id="done-total">0</span></p>
   </div>
@@ -763,6 +773,30 @@ footer a{color:var(--on-ink)}
   </div>
 </section>
 
+<section id="support" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">支持安宏</p>
+      <h2>覺得這頁有幫到你，可以這樣支持我</h2>
+      <p>兩種方式可以一起用：想加碼就單筆贊助，想長期支持就訂閱。</p>
+    </div>
+    <div class="support-grid reveal">
+      <article class="support-card">
+        <p class="support-tag">單筆・金額隨意</p>
+        <h3>隨喜贊助，領工具包</h3>
+        <p>一次就好，最快。贊助後可以領取工具包，把連結丟給 AI 就能完成。</p>
+        <a class="btn btn-primary" href="https://inheritclub.com/sponsor" target="_blank" rel="noopener">前往隨喜贊助</a>
+      </article>
+      <article class="support-card">
+        <p class="support-tag">每月 30 元</p>
+        <h3>臉書訂閱，支持我寫作分享</h3>
+        <p>純粹支持我持續寫作、分享實測心得。訂閱後，我發新內容時你會收到通知。</p>
+        <a class="btn btn-ghost" href="https://www.facebook.com/zheng.a.hong/subscribenow" target="_blank" rel="noopener">到臉書訂閱</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="cta">
   <div class="wrap">
     <div>
@@ -785,7 +819,7 @@ footer a{color:var(--on-ink)}
   </div>
 </footer>
 
-<a class="home-link" href="https://inheritclub.com/sponsor" aria-label="回到二代學贊助訂閱頁"><img src="assets/inheritclub-logo.png" alt="" width="28" height="28">回二代學</a>
+<a class="home-link" href="#support" aria-label="支持安宏：查看贊助與訂閱方式"><img src="assets/inheritclub-logo.png" alt="" width="28" height="28">支持安宏</a>
 
 <script>
 (function(){
