@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse 註冊教學｜二代學</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="台灣還沒開放也能搶先註冊 Meta 的 AI 助理 Muse：用 Brave 內建 VPN 開美國邁阿密、網頁版註冊、48 小時內兌換邀請碼 3LKKLD，最後 7 天內取消試用。安宏實測，一步一步照著做。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/inheritclub-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 版型：單頁長頁，Hero → 三分鐘看懂 → 準備 → 捲動步驟時間軸（左敘述／右截圖卡）→ FAQ → 收尾 CTA */
+:root{
+  --primary:#3353AE; --primary-deep:#244092; --primary-tint:#E2EFFF;
+  --ink:#101932; --gold:#F0A646; --bg:#FAFCFF;
+  --surface:#FFFFFF; --text:#1B2440; --muted:#5A6482; --line:#DCE3F2;
+  --on-ink:#F3F6FD; --on-ink-muted:#AEB8D3; --on-primary:#FFFFFF;
+  --placeholder:#F2F5FB; --wordmark:#3353AE;
+  --shadow:0 1px 2px rgba(16,25,50,.06),0 6px 18px rgba(16,25,50,.07),0 18px 40px rgba(16,25,50,.05);
+  --f-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r-s:8px; --r-m:14px; --r-l:20px;
+  --gut-l:max(16px, env(safe-area-inset-left, 0px));
+  --gut-r:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1328; --surface:#141D38; --text:#E7ECF8; --muted:#A3AECB; --line:#26315A;
+  --primary:#7E9BEA; --primary-deep:#A3B8F2; --primary-tint:#1C2950; --placeholder:#111A33;
+  --ink:#050A1A; --on-primary:#0C1328; --wordmark:#F0A646;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1328; --surface:#141D38; --text:#E7ECF8; --muted:#A3AECB; --line:#26315A;
+  --primary:#7E9BEA; --primary-deep:#A3B8F2; --primary-tint:#1C2950; --placeholder:#111A33;
+  --ink:#050A1A; --on-primary:#0C1328; --wordmark:#F0A646;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3); color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.8;-webkit-text-size-adjust:100%;padding-bottom:88px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary)}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.35;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.mono{font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 頁首提示與導覽 */
+.notice{background:var(--ink);color:var(--on-ink);font-size:14px;text-align:center}
+.notice .wrap{padding-block:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-family:var(--f-display);font-size:20px;flex:none}
+.brand img{width:30px;height:30px}
+.brand b{color:var(--wordmark)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{color:var(--primary)}
+.nav a.active{background:var(--primary-tint);color:var(--primary);font-weight:700}
+.tally{flex:none;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.tally strong{color:var(--primary)}
+.progress{height:3px;background:transparent}
+.progress span{display:block;height:100%;width:0;background:var(--primary)}
+@media (max-width:760px){.tally{display:none}.brand span{display:none}}
+
+/* 共用 */
+section{padding-block:72px}
+.section-head{display:grid;gap:10px;margin-bottom:32px;max-width:720px}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:700}
+.section-head h2{font-size:clamp(26px,4vw,34px)}
+.section-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font:700 16px/1.2 var(--f-body);text-decoration:none;border:1.5px solid var(--primary);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+.btn-ghost{background:transparent;color:var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.code-chip{display:inline-flex;align-items:center;gap:10px;border:1.5px dashed var(--gold);border-radius:var(--r-m);padding:6px 6px 6px 16px;background:var(--surface)}
+.code-chip .code{font-family:var(--f-mono);font-size:22px;font-weight:700;letter-spacing:.16em;color:var(--text)}
+.copy{border:0;border-radius:999px;background:var(--gold);color:#101932;font:700 14px/1 var(--f-body);padding:10px 16px;cursor:pointer}
+.copy:hover{filter:brightness(1.05)}
+.copy-status{font-size:14px;color:var(--muted);min-height:1.5em}
+
+/* Hero */
+.hero{padding-block:56px 64px;background:linear-gradient(180deg,var(--primary-tint),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,5.4vw,52px);margin:14px 0 18px}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero .lead{font-size:19px;max-width:36em}
+.hero .lead + .lead{margin-top:10px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 18px;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline;box-shadow:var(--shadow)}
+.facts .k{font-family:var(--f-mono);font-size:22px;font-weight:700;color:var(--primary)}
+.facts .v{font-size:15px;color:var(--muted)}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+
+/* 三分鐘看懂 roadmap */
+.roadmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:ph}
+.roadmap li{counter-increment:ph}
+.roadmap a{display:grid;gap:6px;height:100%;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px;transition:transform .2s,border-color .2s}
+.roadmap a:hover{transform:translateY(-4px);border-color:var(--primary)}
+.roadmap .n{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;color:var(--primary);font-weight:700}
+.roadmap .n::before{content:"PHASE 0" counter(ph)}
+.roadmap strong{font-family:var(--f-display);font-size:18px}
+.roadmap span{font-size:14px;color:var(--muted);line-height:1.6}
+.roadmap li.optional a{border-style:dashed}
+@media (max-width:900px){.roadmap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.roadmap{grid-template-columns:1fr}}
+
+/* Muse 圖卡 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{text-align:left;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:22px;cursor:pointer;display:grid;gap:10px;align-content:start;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-tint)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--primary-tint);display:grid;place-items:center;color:var(--primary)}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--muted);line-height:1.7}
+.card-detail{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-left:0;border-radius:var(--r-m);padding:18px 22px;font-size:16px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+
+/* 準備 */
+.prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 18px;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.checklist .i{font-family:var(--f-mono);font-weight:700;color:var(--primary)}
+.checklist small{display:block;color:var(--muted);font-size:14px;line-height:1.6}
+@media (max-width:820px){.prep-grid{grid-template-columns:1fr}}
+
+/* 深墨提醒卡 */
+.decision{background:var(--ink);color:var(--on-ink);border-radius:var(--r-l);padding:26px 28px;display:grid;gap:10px;box-shadow:var(--shadow)}
+.decision .tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.decision h3{font-size:22px;color:var(--on-ink)}
+.decision p{color:var(--on-ink-muted);font-size:16px}
+.decision strong{color:var(--on-ink)}
+.decision .price{color:var(--gold);font-family:var(--f-mono);font-weight:700}
+
+/* 捲動步驟 */
+.walk{position:relative;display:grid;gap:0}
+.walk-track{position:absolute;left:27px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+#walk-fill{position:absolute;left:0;top:0;width:100%;height:0;background:var(--primary);border-radius:2px}
+.walk-phase{position:relative;padding:40px 0 20px 76px}
+.walk-phase:first-child{padding-top:0}
+.walk-phase .eyebrow{display:block;margin-bottom:6px}
+.walk-phase h2{font-size:clamp(24px,3.4vw,30px)}
+.walk-phase p{color:var(--muted);margin-top:8px;max-width:40em}
+.walk-phase .decision{margin-top:20px}
+.walk-step{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:28px 0 36px 76px}
+.walk-num{position:absolute;left:0;top:26px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--line);font-family:var(--f-mono);font-weight:700;font-size:16px;color:var(--muted);transition:background .3s,border-color .3s,color .3s}
+.walk-step.is-read .walk-num{border-color:var(--primary);color:var(--primary)}
+.walk-step.is-current .walk-num{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.walk-step.is-done .walk-num::after{content:"";position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23101932' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.walk-text{display:grid;gap:12px;align-content:start;min-width:0}
+.walk-text .label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--primary);font-weight:700}
+.walk-text h3{font-size:23px}
+.walk-text ul{margin:0;padding-left:1.2em}
+.walk-text .next{justify-self:start;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor;margin-top:4px}
+.walk-text .inline-note{background:var(--primary-tint);border-radius:var(--r-s);padding:10px 14px;font-size:15px}
+.walk-text .inline-note strong{color:var(--primary-deep)}
+.walk-card{position:sticky;top:132px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px;display:grid;gap:14px;box-shadow:var(--shadow);min-width:0}
+.walk-card figure{margin:0;display:grid;gap:10px}
+.walk-card .shot{background:#0d0f14;border-radius:var(--r-m);overflow:hidden;display:grid;place-items:center}
+.walk-card .shot img{max-height:520px;width:auto;object-fit:contain}
+.walk-card figcaption{font-size:15px;color:var(--muted);line-height:1.6}
+.walk-card .warn{background:var(--ink);color:var(--on-ink);border-radius:var(--r-m);padding:12px 16px;font-size:15px;line-height:1.6}
+.walk-card .warn b{color:var(--gold)}
+.done{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer;border-top:1px solid var(--line);padding-top:12px;user-select:none}
+.done input{width:20px;height:20px;accent-color:var(--primary);margin:0}
+.textcard{display:grid;gap:8px;padding:6px 4px}
+.textcard .big{font-family:var(--f-display);font-size:20px}
+.textcard .path{font-family:var(--f-mono);font-size:14px;background:var(--primary-tint);color:var(--primary-deep);border-radius:var(--r-s);padding:10px 12px;line-height:1.7;letter-spacing:.02em;overflow-wrap:anywhere}
+.pending{border:2px dashed var(--line);border-radius:var(--r-m);background:var(--placeholder);padding:28px 18px;text-align:center;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.pending .mono{font-size:12px;color:var(--primary);font-weight:700}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:0 18px}
+details summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--f-mono);color:var(--primary);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details > :not(summary){margin-bottom:14px}
+details .shot{max-width:320px}
+@media (max-width:820px){
+  .walk-track{left:19px}
+  .walk-phase{padding-left:56px}
+  .walk-step{grid-template-columns:1fr;gap:18px;padding-left:56px}
+  .walk-num{width:40px;height:40px;font-size:13px}
+  .walk-card{position:static}
+  .walk-card .shot img{max-height:460px}
+}
+
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details summary{font-size:17px}
+.faq details p{color:var(--muted)}
+
+/* 收尾 CTA */
+.cta{background:var(--ink);color:var(--on-ink)}
+.cta .wrap{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.cta h2{font-size:clamp(26px,4vw,34px);color:var(--on-ink)}
+.cta p{color:var(--on-ink-muted);margin-top:10px}
+.cta .code-chip{background:transparent}
+.cta .code-chip .code{color:var(--gold)}
+.cta .copy-status{color:var(--on-ink-muted)}
+.cta-actions{display:grid;gap:12px;justify-items:start}
+.cta .btn-primary{background:var(--gold);border-color:var(--gold);color:#101932}
+@media (max-width:820px){.cta .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--on-ink-muted);font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer .brand{color:var(--on-ink)}
+footer .brand b{color:var(--gold)}
+footer a{color:var(--on-ink)}
+
+/* 回站入口 */
+.home-link{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+.home-link img{width:28px;height:28px}
+.home-link:hover{border-color:var(--primary)}
+
+/* 進場（只在支援且未要求減少動態時啟用） */
+.anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.anim .reveal.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .anim .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="notice" role="note"><div class="wrap">本頁為二代學｜鄭安宏贊助訂閱專屬，請勿外流。</div></div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top" aria-label="二代學 回到頁首"><img src="assets/inheritclub-logo.png" alt="" width="30" height="30"><span>二代<b>學</b></span></a>
+    <nav class="nav" aria-label="章節導覽">
+      <a href="#prep">準備</a>
+      <a href="#phase-vpn">開 VPN</a>
+      <a href="#phase-signup">註冊</a>
+      <a href="#phase-code">邀請碼</a>
+      <a href="#phase-wrap">收尾</a>
+      <a href="#phase-app">App（選做）</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="tally" aria-live="polite">完成 <strong id="done-count">0</strong> / <span id="done-total">0</span></p>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="read-progress"></span></div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Muse 註冊教學・安宏實測</p>
+      <h1>台灣還沒開放，<br>也能<em>搶先註冊 Muse</em></h1>
+      <p class="lead">我是安宏，這頁是我實際註冊成功的流程，照著做就好。</p>
+      <p class="lead">Muse 是 Meta 的 AI 助理，類似 Grok，有免費方案。用 Brave 內建的 VPN 開到美國，就能在手機上用網頁版完成註冊。註冊完 48 小時內兌換邀請碼，我們雙方各拿 10 億 Muse 代幣。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prep">從準備開始</a>
+        <div class="code-chip"><span class="sr-only">邀請碼</span><span class="code" id="code-hero">3LKKLD</span><button class="copy" type="button" data-copy="3LKKLD" data-status="status-hero">複製邀請碼</button></div>
+      </div>
+      <p class="copy-status" id="status-hero" aria-live="polite"></p>
+    </div>
+    <ul class="facts" aria-label="重點">
+      <li><span class="k">手機</span><span class="v">整個流程都在手機上完成，用 Brave 瀏覽器</span></li>
+      <li><span class="k">美國</span><span class="v">VPN 地區選 USA，我自己是選邁阿密</span></li>
+      <li><span class="k">48h</span><span class="v">註冊後 48 小時內兌換邀請碼，錯過就沒了</span></li>
+      <li><span class="k">7 天</span><span class="v">7 天內取消 Brave VPN 試用，就不會被扣款</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">三分鐘看懂</p>
+      <h2>先看完整個流程，再動手</h2>
+      <p>台灣還沒開放，不用急。先把這頁收藏起來，等你想用再一次做完，因為邀請碼有 48 小時的期限。</p>
+    </div>
+    <ol class="roadmap reveal">
+      <li><a href="#phase-vpn"><span class="n"></span><strong>開好 VPN</strong><span>下載 Brave，開 VPN，地區選美國邁阿密</span></a></li>
+      <li><a href="#phase-signup"><span class="n"></span><strong>註冊 Muse</strong><span>網頁版開 muse.ai/join，填 Gmail，臉書驗證年齡</span></a></li>
+      <li><a href="#phase-code"><span class="n"></span><strong>兌換邀請碼</strong><span>48 小時內：設定 › 一般 › 兌換邀請代碼</span></a></li>
+      <li><a href="#phase-wrap"><span class="n"></span><strong>收尾</strong><span>關掉 VPN，7 天內取消 Brave 試用</span></a></li>
+      <li class="optional"><a href="#phase-app"><span class="n"></span><strong>下載 App（選做）</strong><span>網頁版就能用；想用 App 再改 App Store 國家</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Muse 是什麼</p>
+      <h2>它會真的動手幫你把事情做完</h2>
+      <p>點一張卡看細節。</p>
+    </div>
+    <div class="cards reveal" role="group" aria-label="Muse 的三個特色">
+      <button class="card" type="button" aria-pressed="true" data-detail="Meta 給每個人一台專屬的雲端電腦，裡面有自己的瀏覽器。你交代的事，它會自己開網頁、查資料，做完再回報你，不用你全程盯著。">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>專屬雲端電腦</h3><p>要開瀏覽器才能做的事，它自己去跑</p>
+      </button>
+      <button class="card" type="button" aria-pressed="false" data-detail="可以直接請它幫你發 Threads 串文、每天整理你 IG 收藏的貼文、找熱門選題，不用另外申請金鑰。也能接上 Gmail、Google 雲端硬碟、Google 日曆，用你自己的資料做事。">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span>
+        <h3>連動 IG／FB／Threads</h3><p>Meta 自家 AI 才有的優勢，還能接連接器</p>
+      </button>
+      <button class="card" type="button" aria-pressed="false" data-detail="「空間」可以把成果做成追蹤清單、規劃表或儀表板放在側邊欄，在背景自己更新，不會被對話洗掉。排程用說的就能排，例如「每天早上 8 點把我的 IG 收藏整理給我」。">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+        <h3>空間與排程</h3><p>成果留在側邊欄，事情排好它自己做</p>
+      </button>
+    </div>
+    <p class="card-detail" id="card-detail" aria-live="polite">Meta 給每個人一台專屬的雲端電腦，裡面有自己的瀏覽器。你交代的事，它會自己開網頁、查資料，做完再回報你，不用你全程盯著。</p>
+  </div>
+</section>
+
+<section id="prep" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">開工前</p>
+      <h2>先準備好這四樣</h2>
+    </div>
+    <div class="prep-grid">
+      <ul class="checklist reveal">
+        <li><span class="i">01</span><span>一支手機<small>整個流程都在手機上完成</small></span></li>
+        <li><span class="i">02</span><span>Brave 瀏覽器<small>用它內建的 VPN，步驟 1 會帶你下載</small></span></li>
+        <li><span class="i">03</span><span>一個 Gmail<small>必須是之前沒在 Muse 輸入過的，不用跟臉書同一個信箱</small></span></li>
+        <li><span class="i">04</span><span>臉書或 IG 帳號<small>年齡驗證用。建議用平常在用的帳號，註冊後 Muse 能直接連動</small></span></li>
+      </ul>
+      <aside class="decision reveal" aria-labelledby="d1">
+        <p class="tag">最重要的一件事</p>
+        <h3 id="d1">先開 VPN 再填信箱，不然會進等候清單</h3>
+        <p>還沒開 VPN 就先去 muse.ai 輸入 email，那個 email 會被標記成「等候清單」，之後照做也可能註冊不了，<strong>只能換一個 email 重來。</strong></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="steps" style="padding-top:0">
+  <div class="wrap">
+    <div class="walk">
+      <div class="walk-track" aria-hidden="true"><span id="walk-fill"></span></div>
+
+      <!-- 第一階段 -->
+      <header class="walk-phase reveal" id="phase-vpn">
+        <span class="eyebrow">Phase 01</span>
+        <h2>開好 VPN</h2>
+        <p>先把連線地區切到美國，後面才註冊得了。</p>
+      </header>
+
+      <article class="walk-step" id="step-1">
+        <span class="walk-num" aria-hidden="true">01</span>
+        <div class="walk-text">
+          <p class="label">Step 01</p>
+          <h3>下載 Brave 瀏覽器</h3>
+          <p>到 App Store 或 Google Play 下載 Brave，認明橘色獅子頭。後面都用 Brave 進行，先不要用平常的瀏覽器。</p>
+          <a class="next" href="#step-2">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/app-icons.jpg" width="275" height="716" alt="手機主畫面上的 Brave 橘色獅子頭圖示，下方是 Muse 的藍色圖示" style="max-height:320px"></div>
+          <figcaption>認明橘色獅子頭圖示</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="1"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-2">
+        <span class="walk-num" aria-hidden="true">02</span>
+        <div class="walk-text">
+          <p class="label">Step 02</p>
+          <h3>在選單開啟 VPN</h3>
+          <p>打開 Brave，點右下角的選單，找到「VPN」點下去。開啟後會先跳出方案頁，這是正常的。</p>
+          <a class="next" href="#step-3">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/brave-menu-vpn.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="Brave 選單「我的行動」區，第一個按鈕是 VPN"></div>
+          <figcaption>Brave 選單裡的「VPN」</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="2"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-3">
+        <span class="walk-num" aria-hidden="true">03</span>
+        <div class="walk-text">
+          <p class="label">Step 03</p>
+          <h3>選「免費試用 7 天」</h3>
+          <p>Brave VPN 是付費功能，但有 7 天免費試用。先選免費試用就好，Muse 註冊完就用不到 VPN 了。</p>
+          <p class="inline-note"><strong>先記住：</strong>試用只有 7 天，到期不取消會自動扣款。取消方法在步驟 16。</p>
+          <a class="next" href="#step-4">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/brave-vpn-plan.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="Brave VPN 方案頁，年繳 TWD$2990、月繳 TWD$320，最下方橘色按鈕「免費試用 7 天」"></div>
+          <figcaption>所有方案都有免費 7 天試用，點最下面橘色按鈕</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="3"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-4">
+        <span class="walk-num" aria-hidden="true">04</span>
+        <div class="walk-text">
+          <p class="label">Step 04</p>
+          <h3>點「地區」，關掉「自動」</h3>
+          <p>回到 VPN 設定頁，點下方的「地區」。它預設是「自動」，先把它關掉，改成手動選。</p>
+          <a class="next" href="#step-5">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/vpn-region.jpg" width="640" height="1098" loading="lazy" decoding="async" alt="伺服器區域頁面，「自動」開關目前開啟，顯示 Singapore"></div>
+          <figcaption>把「自動」的開關關掉</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="4"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-5">
+        <span class="walk-num" aria-hidden="true">05</span>
+        <div class="walk-text">
+          <p class="label">Step 05</p>
+          <h3>往下滑，選 USA</h3>
+          <p>在地區清單裡往下滑，選 USA。也有人用巴西、加拿大成功，我自己是用美國。</p>
+          <a class="next" href="#step-6">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/vpn-country.jpg" width="640" height="393" loading="lazy" decoding="async" alt="地區清單，第一列是 USA：12 個城市、164 部伺服器"></div>
+          <figcaption>選 USA</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="5"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-6">
+        <span class="walk-num" aria-hidden="true">06</span>
+        <div class="walk-text">
+          <p class="label">Step 06</p>
+          <h3>點 ⓘ，城市選邁阿密</h3>
+          <p>點 USA 右邊的 ⓘ 圖示，可以再選城市。我自己是選邁阿密 Miami。</p>
+          <a class="next" href="#phase-signup">下一階段</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/vpn-city.jpg" width="640" height="230" loading="lazy" decoding="async" alt="城市清單，Miami 10 部伺服器、Los Angeles 10 部伺服器"></div>
+          <figcaption>城市選 Miami</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="6"> 這步完成了</label>
+        </div>
+      </article>
+
+      <!-- 第二階段 -->
+      <header class="walk-phase reveal" id="phase-signup">
+        <span class="eyebrow">Phase 02</span>
+        <h2>註冊 Muse</h2>
+        <p>VPN 連好之後，全程在 Brave 裡用網頁版註冊。</p>
+      </header>
+
+      <article class="walk-step" id="step-7">
+        <span class="walk-num" aria-hidden="true">07</span>
+        <div class="walk-text">
+          <p class="label">Step 07</p>
+          <h3>打開 muse.ai/join，選「在網頁上開啟」</h3>
+          <p>在 Brave 打開 <a href="https://muse.ai/join" target="_blank" rel="noopener">https://muse.ai/join</a>。會看到三個按鈕，選最下面的「在網頁上開啟」，不要點 iOS 或 Android。</p>
+          <a class="next" href="#step-8">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/muse-join-page.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="muse.ai 開啟頁，三個按鈕：在 iOS 開啟、在 Android 開啟、在網頁上開啟"></div>
+          <figcaption>選最下面的「在網頁上開啟」</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="7"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-8">
+        <span class="walk-num" aria-hidden="true">08</span>
+        <div class="walk-text">
+          <p class="label">Step 08</p>
+          <h3>填 Gmail，輸入 6 位數驗證碼</h3>
+          <p>直接填你的 Gmail 就可以，不用跟臉書同一個信箱。去信箱收一封 6 位數驗證碼，回到頁面輸入。</p>
+          <a class="next" href="#step-9">下一步</a>
+        </div>
+        <div class="walk-card">
+          <p class="warn"><b>再提醒一次：</b>這一步之前 VPN 一定要先開好、地區是美國。順序錯了，這個 email 會進等候清單。</p>
+          <figure><div class="shot"><img src="assets/steps/muse-email-page.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="Muse 登入或建立帳號頁，欄位「手機號碼或電子郵件地址」與藍色「繼續」按鈕"></div>
+          <figcaption>在「手機號碼或電子郵件地址」填 Gmail</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="8"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-9">
+        <span class="walk-num" aria-hidden="true">09</span>
+        <div class="walk-text">
+          <p class="label">Step 09</p>
+          <h3>年齡驗證選「臉書」</h3>
+          <p>註冊過程會要求年齡驗證，我選「臉書」就通過了。照畫面登入完成就好。</p>
+          <details>
+            <summary>跳出要輸入卡號？</summary>
+            <p>先別慌。台灣的信用卡有人試過驗證失敗，改選畫面下方的臉書或 Instagram 驗證就能過關。</p>
+          </details>
+          <p>驗證通過後會直接進到 Muse 的對話畫面，它會先跟你打招呼、問你叫什麼名字。看到這個畫面，就算註冊成功了。</p>
+          <a class="next" href="#phase-code">下一階段</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/muse-success-page.jpg" width="720" height="1243" loading="lazy" decoding="async" alt="Muse 對話畫面，Muse 說：嘿！我是你的個人助理…在開始之前，你叫什麼名字？"></div>
+          <figcaption>看到這個畫面，就算註冊成功了</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="9"> 這步完成了</label>
+        </div>
+      </article>
+
+      <!-- 第三階段 -->
+      <header class="walk-phase reveal" id="phase-code">
+        <span class="eyebrow">Phase 03</span>
+        <h2>48 小時內兌換邀請碼</h2>
+        <p>兌換後我們雙方各得 10 億 Muse 代幣，而且不會過期。註冊完建議馬上做，不要拖。</p>
+      </header>
+
+      <article class="walk-step" id="step-10">
+        <span class="walk-num" aria-hidden="true">10</span>
+        <div class="walk-text">
+          <p class="label">Step 10</p>
+          <h3>點右下角的選單按鈕</h3>
+          <p>在 Muse 對話畫面，點最右下角三條線的選單按鈕。</p>
+          <a class="next" href="#step-11">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/chat-arrow.jpg" width="720" height="1194" loading="lazy" decoding="async" alt="Muse 對話畫面，紅色手繪箭頭指向右下角三條線的選單按鈕"></div>
+          <figcaption>點右下角的選單按鈕</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="10"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-11">
+        <span class="walk-num" aria-hidden="true">11</span>
+        <div class="walk-text">
+          <p class="label">Step 11</p>
+          <h3>選「設定」</h3>
+          <p>選單打開後，選最下面的「設定」。</p>
+          <a class="next" href="#step-12">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/menu-sheet.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="Muse 選單，列出聊天室、動態消息、構想、目標、資料庫、建立空間、回報問題、設定"></div>
+          <figcaption>選單最下面的「設定」</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="11"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-12">
+        <span class="walk-num" aria-hidden="true">12</span>
+        <div class="walk-text">
+          <p class="label">Step 12</p>
+          <h3>選「一般」</h3>
+          <p>設定清單的第一項就是「一般」。</p>
+          <a class="next" href="#step-13">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/settings-list.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="Muse 設定清單，第一項是「一般」，接著是連接器、數位錢包等"></div>
+          <figcaption>設定清單，選「一般」</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="12"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-13">
+        <span class="walk-num" aria-hidden="true">13</span>
+        <div class="walk-text">
+          <p class="label">Step 13</p>
+          <h3>點「兌換邀請代碼」</h3>
+          <p>在「一般」頁面，使用量下方就是「兌換邀請代碼」。</p>
+          <a class="next" href="#step-14">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/general-page.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="Muse 一般頁面，使用量區塊下方有一列「兌換邀請代碼」"></div>
+          <figcaption>點「兌換邀請代碼」</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="13"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-14">
+        <span class="walk-num" aria-hidden="true">14</span>
+        <div class="walk-text">
+          <p class="label">Step 14</p>
+          <h3>輸入 3LKKLD，按「確認」</h3>
+          <p>複製下面的邀請碼，貼進六格輸入框，按「確認」。</p>
+          <div class="code-chip"><span class="sr-only">邀請碼</span><span class="code">3LKKLD</span><button class="copy" type="button" data-copy="3LKKLD" data-status="status-step">複製邀請碼</button></div>
+          <p class="copy-status" id="status-step" aria-live="polite"></p>
+          <p>兌換後，我們雙方各得 10 億 Muse 代幣。這筆額度不會過期，在用量頁面會顯示成「額外符元」。</p>
+          <details>
+            <summary>這是我的邀請朋友頁</summary>
+            <div class="shot"><img src="assets/steps/invite-friends.jpg" width="720" height="834" loading="lazy" decoding="async" alt="Muse 邀請朋友頁，推薦碼 3LKKLD，說明朋友在加入後 48 小時內兌換，雙方都能獲得 10 億 Muse 權杖"></div>
+            <p style="font-size:15px;color:var(--muted);margin-top:8px">邀請朋友頁，我的推薦碼 3LKKLD</p>
+          </details>
+          <a class="next" href="#phase-wrap">下一階段</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/redeem-dialog.jpg" width="720" height="1563" loading="lazy" decoding="async" alt="兌換代碼視窗，六格輸入框與「確認」按鈕"></div>
+          <figcaption>兌換代碼輸入畫面</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="14"> 這步完成了</label>
+        </div>
+      </article>
+
+      <!-- 收尾 -->
+      <header class="walk-phase reveal" id="phase-wrap">
+        <span class="eyebrow">Phase 04</span>
+        <h2>收尾：關 VPN、取消試用</h2>
+        <p>Muse 註冊完成，Brave VPN 就功成身退了。</p>
+      </header>
+
+      <article class="walk-step" id="step-15">
+        <span class="walk-num" aria-hidden="true">15</span>
+        <div class="walk-text">
+          <p class="label">Step 15</p>
+          <h3>VPN 可以關了</h3>
+          <p>註冊成功後就把 VPN 關掉。之後用 Muse 不用再開，在台灣網路下就能正常使用。</p>
+          <a class="next" href="#step-16">下一步</a>
+        </div>
+        <div class="walk-card">
+          <div class="textcard">
+            <p class="big">回到 Brave 選單，把 VPN 關掉</p>
+            <p class="path">Brave › 右下角選單 › VPN › 關閉</p>
+          </div>
+          <label class="done"><input type="checkbox" data-step="15"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-16">
+        <span class="walk-num" aria-hidden="true">16</span>
+        <div class="walk-text">
+          <p class="label">Step 16</p>
+          <h3>取消 Brave VPN 試用</h3>
+          <p>iPhone 到「設定」，點你的名字，進「訂閱項目」，找到 Brave VPN，取消免費試用。註冊完順手取消最保險。</p>
+          <a class="next" href="#phase-app">選做：下載 App</a>
+        </div>
+        <div class="walk-card">
+          <div class="textcard">
+            <p class="big">iPhone 取消路徑</p>
+            <p class="path">設定 › 你的名字 › 訂閱項目 › Brave VPN › 取消免費試用</p>
+          </div>
+          <div class="pending" role="note"><span class="mono">截圖待補</span>「訂閱項目 › Brave VPN › 取消」畫面</div>
+          <label class="done"><input type="checkbox" data-step="16"> 這步完成了</label>
+        </div>
+      </article>
+
+      <div class="walk-phase reveal" style="padding-top:8px">
+        <aside class="decision" aria-labelledby="d2" style="margin-top:0">
+          <p class="tag">別忘了</p>
+          <h3 id="d2">7 天內取消 Brave VPN 試用</h3>
+          <p>試用只有 7 天，不取消會自動續訂扣款：<span class="price">月繳 320 元／年繳 2,990 元</span>。註冊完順手取消最保險。</p>
+        </aside>
+      </div>
+
+      <!-- 選做 -->
+      <header class="walk-phase reveal" id="phase-app">
+        <span class="eyebrow">Phase 05・選做</span>
+        <h2>下載 Muse App：更改 App Store 國家</h2>
+        <p>先講結論：網頁版就能完整使用 Muse，App 不是必要的。想用 App 才往下做。這段在 VPN 關掉之後做就可以，註冊成功後就不需要 VPN 了。</p>
+      </header>
+
+      <article class="walk-step" id="step-17-1">
+        <span class="walk-num" aria-hidden="true">17-1</span>
+        <div class="walk-text">
+          <p class="label">Step 17-1</p>
+          <h3>打開 App Store，點右上角頭像</h3>
+          <p>打開 App Store，到「搜尋」頁，點右上角你的頭像。</p>
+          <a class="next" href="#step-17-2">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/change-country-1.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="App Store 搜尋頁，右上角是已遮蔽的個人頭像"></div>
+          <figcaption>打開 App Store，點右上角的頭像</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="17-1"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-17-2">
+        <span class="walk-num" aria-hidden="true">17-2</span>
+        <div class="walk-text">
+          <p class="label">Step 17-2</p>
+          <h3>點最上面的名字</h3>
+          <p>在 Apple 帳號選單，點最上面你的名字（下面寫「帳號資訊、付款方式和設定」），會跳 Face ID 驗證。</p>
+          <a class="next" href="#step-17-3">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/change-country-2.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="Apple 帳號選單，最上面一列是已遮蔽的姓名，下方小字「帳號資訊、付款方式和設定」，畫面上方出現 Face ID 圖示"></div>
+          <figcaption>點最上面的名字，進入帳號設定</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="17-2"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-17-3">
+        <span class="walk-num" aria-hidden="true">17-3</span>
+        <div class="walk-text">
+          <p class="label">Step 17-3</p>
+          <h3>點「國家/地區」</h3>
+          <p>進到「帳號設定」，點「國家/地區」，目前會顯示台灣。</p>
+          <a class="next" href="#step-17-4">下一步</a>
+        </div>
+        <div class="walk-card">
+          <figure><div class="shot"><img src="assets/steps/change-country-3.jpg" width="720" height="1564" loading="lazy" decoding="async" alt="帳號設定頁，「國家/地區」一列顯示台灣"></div>
+          <figcaption>點「國家/地區」，準備改成美國</figcaption></figure>
+          <label class="done"><input type="checkbox" data-step="17-3"> 這步完成了</label>
+        </div>
+      </article>
+
+      <article class="walk-step" id="step-17-4">
+        <span class="walk-num" aria-hidden="true">17-4</span>
+        <div class="walk-text">
+          <p class="label">Step 17-4</p>
+          <h3>改成美國，下載 Muse</h3>
+          <p>選「更改國家或地區」，改成美國，同意條款、填資料，再回 App Store 搜尋 Muse 下載。</p>
+          <details>
+            <summary>改不過去怎麼辦？</summary>
+            <p>帳號如果有訂閱中的項目或商店餘額，改區域可能會卡住。改不過也沒關係，網頁版功能一樣。</p>
+          </details>
+          <a class="next" href="#faq">看常見問題</a>
+        </div>
+        <div class="walk-card">
+          <div class="pending" role="note"><span class="mono">截圖待補</span>「更改國家或地區 › 美國 › 同意條款 › 填資料」畫面</div>
+          <div class="pending" role="note"><span class="mono">截圖待補</span>App Store 搜尋到 Muse 的頁面、App 開啟畫面</div>
+          <label class="done"><input type="checkbox" data-step="17-4"> 這步完成了</label>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>常見問題</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Muse 台灣何時開放？</summary><p>目前官方還沒有公布台灣正式開放的時間。在那之前可以用這頁的 VPN 方法搶先註冊；不急的話，先收藏起來，等開放後再直接註冊。</p></details>
+      <details><summary>註冊完之後，每次用 Muse 都要開 VPN 嗎？</summary><p>不用。VPN 只在註冊時需要，註冊完成後就可以關閉，之後正常使用即可。</p></details>
+      <details><summary>出現「等候清單」畫面怎麼辦？</summary><p>代表這個 email 之前在還沒切到美國地區時就輸入過，已經被標記了。換一個之前沒在 Muse 輸入過的 email，照這頁的順序（先開 VPN 切美國、再輸入）重來一次。</p></details>
+      <details><summary>Muse 要錢嗎？</summary><p>不用，免費方案就能用，每週都有使用額度；想用更多可以之後在設定裡升級付費方案。用邀請碼兌換的 10 億代幣是額外加的，而且不會過期。</p></details>
+      <details><summary>邀請碼一定要 48 小時內兌換嗎？</summary><p>是的，邀請碼要在加入後的 48 小時內完成兌換，路徑是「設定」›「一般」›「兌換邀請代碼」。註冊完建議馬上兌換，不要拖。</p></details>
+      <details><summary>一定要用 Brave 瀏覽器嗎？</summary><p>我實測成功的方法是用 Brave 內建 VPN，不用另外找 VPN App，手機上就能完成。重點是註冊時連線地區要在已開放的國家，例如美國。</p></details>
+      <details><summary>年齡驗證一定要用臉書嗎？</summary><p>註冊流程提供幾種年齡驗證選項，我實測選「臉書」可以順利通過，IG 也可以試試。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:var(--gold)">準備好了就開始</p>
+      <h2>複製邀請碼，前往 Muse 註冊</h2>
+      <p>記得順序：先開 VPN（美國），再開 muse.ai/join 填信箱。註冊完 48 小時內兌換。</p>
+    </div>
+    <div class="cta-actions">
+      <div class="code-chip"><span class="sr-only">邀請碼</span><span class="code">3LKKLD</span><button class="copy" type="button" data-copy="3LKKLD" data-status="status-cta">複製邀請碼</button></div>
+      <p class="copy-status" id="status-cta" aria-live="polite"></p>
+      <a class="btn btn-primary" href="https://muse.ai/join" target="_blank" rel="noopener">前往 muse.ai/join</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="https://inheritclub.com/" target="_blank" rel="noopener"><img src="assets/inheritclub-logo.png" alt="" width="30" height="30"><span>二代<b>學</b></span></a>
+    <span>我是安宏，這頁是我實測整理的註冊流程。<a href="https://inheritclub.com/blog/how-to-register-muse-taiwan" target="_blank" rel="noopener">部落格版教學</a></span>
+  </div>
+</footer>
+
+<a class="home-link" href="https://inheritclub.com/sponsor" aria-label="回到二代學贊助訂閱頁"><img src="assets/inheritclub-logo.png" alt="" width="28" height="28">回二代學</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* 捲動進場：已在畫面內的直接顯示，其餘進場一次 */
+  if (hasIO && !reduce) {
+    var vh = window.innerHeight;
+    var pending = [];
+    document.querySelectorAll('.reveal').forEach(function(el){
+      if (el.getBoundingClientRect().top >= vh) pending.push(el);
+    });
+    if (pending.length) {
+      document.documentElement.classList.add('anim');
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('shown'); io.unobserve(e.target); } });
+      }, {threshold: 0.08});
+      document.querySelectorAll('.reveal').forEach(function(el){
+        if (pending.indexOf(el) === -1) el.classList.add('shown'); else io.observe(el);
+      });
+    }
+  }
+
+  /* 章節導覽 active：視窗中段已經過的最後一個章節 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var navTargets = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var lastNav = -1;
+  function updateNav(){
+    var mid = innerHeight * 0.45, idx = -1;
+    navTargets.forEach(function(t, i){ if (t && t.getBoundingClientRect().top <= mid) idx = i; });
+    if (idx === lastNav) return;
+    lastNav = idx;
+    navLinks.forEach(function(a, i){
+      var on = i === idx;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (idx > -1) { var a = navLinks[idx], nav = a.parentNode; if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth'}); }
+  }
+
+  /* 閱讀進度＋時間軸 */
+  var bar = document.getElementById('read-progress');
+  var walk = document.querySelector('.walk');
+  var fill = document.getElementById('walk-fill');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.walk-step'));
+  var ticking = false;
+  function update(){
+    ticking = false;
+    updateNav();
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    var focus = Math.min(innerHeight * 0.38, 300);
+    var wr = walk.getBoundingClientRect();
+    var h = Math.max(0, Math.min(wr.height, focus - wr.top));
+    fill.style.height = h + 'px';
+    var current = -1;
+    steps.forEach(function(s, i){ if (s.getBoundingClientRect().top <= focus) current = i; });
+    steps.forEach(function(s, i){
+      s.classList.toggle('is-current', i === current);
+      s.classList.toggle('is-read', i < current);
+      if (i === current) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current');
+    });
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, {passive: true});
+  addEventListener('resize', onScroll);
+  update();
+
+  /* 完成勾選（本次頁面記憶） */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.done input'));
+  var countEl = document.getElementById('done-count');
+  document.getElementById('done-total').textContent = steps.length;
+  function recount(){
+    var n = 0;
+    boxes.forEach(function(b){ var s = b.closest('.walk-step'); s.classList.toggle('is-done', b.checked); if (b.checked) n++; });
+    countEl.textContent = n;
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', recount); });
+  recount();
+
+  /* 複製 */
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var status = document.getElementById(btn.getAttribute('data-status'));
+      function ok(){ status.textContent = '已複製 ' + text + '，到兌換畫面貼上即可。'; btn.textContent = '已複製'; setTimeout(function(){ btn.textContent = '複製邀請碼'; }, 2000); }
+      function fail(){
+        var code = btn.parentNode.querySelector('.code');
+        var r = document.createRange(); r.selectNodeContents(code);
+        var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        status.textContent = '沒辦法自動複製，已幫你選取，請手動複製：' + text;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+      else fail();
+    });
+  });
+
+  /* 圖卡 */
+  var detail = document.getElementById('card-detail');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){
+      cards.forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      detail.textContent = c.getAttribute('data-detail');
+    });
+  });
+})();
+</script>
+</body>
+</html>
