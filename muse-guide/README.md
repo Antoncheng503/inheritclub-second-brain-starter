@@ -28,7 +28,7 @@
   - 在自己電腦也可以改用 Cloudflare 後台「直接上傳」`dist/` 的內容
 - 已驗收（2026-11-26）：正式網址 HTTPS 200、免登入、內容與 repo 的 `dist/index.html` 相同、Logo 與步驟圖 200
 - 頁面保留 `noindex`（贊助者專屬）
-- 支持安宏區塊（FAQ 後）：單筆隨喜贊助 → /sponsor（領工具包）；臉書訂閱每月 30 元 → facebook.com/zheng.a.hong/subscribenow（純支持寫作，發文會收到通知）。右下角固定按鈕改為「支持安宏」，捲到這個區塊
+- 支持安宏區塊（FAQ 後）：單筆支持二代學 → /sponsor（持續領取會員網站工具包及特約等福利）；臉書訂閱每月 30 元起 → facebook.com/zheng.a.hong/subscribenow（純支持寫作，發文會收到通知）。右下角固定按鈕改為「支持安宏」，捲到這個區塊
 
 ### 之後更新
 改 `dist/` 後執行 `python3 muse-guide/deploy_pages.py`，自訂網域沿用。
