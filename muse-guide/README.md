@@ -22,8 +22,12 @@
 - 正式網址：https://muse.inheritclub.com/ （對外只用這個）
 - 平台預設網址：https://inheritclub-muse.pages.dev/ （僅排錯用）
 - DNS：`inheritclub.com` 新增 CNAME `muse` → `inheritclub-muse.pages.dev`（Proxied），沒有改其他紀錄
-- 部署方式：直接上傳 `dist/` 的內容（Pages Direct Upload API）。新版 wrangler 4 會把 `pages` 指令轉成 Workers，不要用；之後更新同一專案即可，不用重建專案或重設 DNS
+- 部署方式：`python3 muse-guide/deploy_pages.py`，把 `dist/` 打包成單一 `_worker.js`（Pages 進階模式）上傳到同一專案。只需要 API Token（Account › Cloudflare Pages › Edit）
+  - 原因：標準直接上傳要另一組臨時金鑰，在 Claude 雲端環境會被網路代理換掉；第一次用一般方式上傳的版本（6dbd7921）因此缺檔、回 500，已被新版取代
+  - 新版 wrangler 4 會把 `pages` 指令轉成 Workers，不要用
+  - 在自己電腦也可以改用 Cloudflare 後台「直接上傳」`dist/` 的內容
+- 已驗收（2026-11-26）：正式網址 HTTPS 200、免登入、內容與 repo 的 `dist/index.html` 相同、Logo 與步驟圖 200
 - 頁面保留 `noindex`（贊助者專屬）
 
 ### 之後更新
-重新上傳 `dist/` 到 `inheritclub-muse` 專案，自訂網域沿用。
+改 `dist/` 後執行 `python3 muse-guide/deploy_pages.py`，自訂網域沿用。
